@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Store — Search</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+<header class="sticky top-0 bg-white shadow z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <a href="index.html" class="font-bold text-xl">GameStore</a>
+    <nav class="hidden md:flex gap-6">
+      <a href="index.html" class="nav-link hover:text-indigo-600">Home</a>
+      <a href="games.html" class="nav-link hover:text-indigo-600">Games</a>
+      <a href="about.html" class="nav-link hover:text-indigo-600">About</a>
+      <a href="contact.html" class="nav-link hover:text-indigo-600">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <form id="search-form" class="hidden sm:flex bg-gray-200 rounded-full px-2 py-1">
+        <input id="search-input" placeholder="Search games..." class="bg-transparent p-2 focus:outline-none">
+        <button class="px-3 py-1 bg-indigo-500 text-white rounded hover:bg-indigo-600">Search</button>
+      </form>
+      <a href="cart.html" class="relative">
+        🛒
+        <span id="cart-count" class="absolute -top-1 -right-2 bg-red-600 text-white rounded-full px-2 text-xs">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-3xl font-bold mb-6">Search Results</h2>
+  <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</main>
+
+<script src="games.js"></script>
+<script src="cart.js"></script>
+<script>
+const resultsContainer = document.getElementById("search-results");
+const urlParams = new URLSearchParams(window.location.search);
+const query = urlParams.get("q")?.toLowerCase() || "";
+
+function renderResults(list) {
+  if(list.length === 0) {
+    resultsContainer.innerHTML = "<p class='text-gray-600'>No games found.</p>";
+    return;
+  }
+  resultsContainer.innerHTML = list.map(g => `
+    <div class="product-card">
+      <div class="product-image"><img src="${g.img}" alt="${g.name}"></div>
+      <h3 class="product-title">${g.name}</h3>
+      <p class="product-desc">${g.desc}</p>
+      <div class="product-footer">
+        <div class="product-price">₱${g.price.toLocaleString()}</div>
+        <button onclick="addToCart(${g.id})" class="product-add-btn">Add to Cart</button>
+      </div>
+      <a href="game-detail.html?game=${g.id}" class="mt-2 block text-indigo-500 hover:underline">View Details</a>
+    </div>
+  `).join("");
+}
+
+if(query) {
+  const results = games.filter(g =>
+    g.name.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query)
+  );
+  renderResults(results);
+} else {
+  resultsContainer.innerHTML = "<p class='text-gray-600'>Please enter a search term.</p>";
+}
+
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+searchInput.value = query;
+searchForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const newQuery = searchInput.value.trim();
+  if(newQuery) window.location.href = `search.html?q=${encodeURIComponent(newQuery)}`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Store — All Games</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+.product-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+}
+.product-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  transition: transform 0.4s;
+}
+.product-card:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.product-title { color: white; }
+
+.product-add-btn {
+  background-color: #6366f1;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.product-add-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  background-color: #4f46e5;
+}
+
+.view-details {
+  font-weight: 600;
+  color: #6366f1;
+  transition: all 0.3s;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+.view-details:hover {
+  color: #4f46e5;
+  text-decoration: underline;
+  transform: translateY(-2px);
+}
+
+.nav-link span { width: 0; transition: width 0.3s ease; }
+.nav-link.active span { width: 100%; }
+.animate-gradient { background-size: 200% 200%; animation: gradientShift 3s ease infinite; }
+.animate-bounce-fast { animation: bounce 0.6s infinite alternate; }
+@keyframes bounce { 0% {transform: translateY(0);} 100% {transform: translateY(-4px);} }
+#main-header.scrolled { backdrop-filter: blur(16px); background-color: rgba(17,24,39,0.8); }
+
+#search-form { background-color: rgba(31,41,55,0.9); border-radius: 9999px; overflow: hidden; display: flex; max-width: 400px; }
+#search-input { flex:1; padding:0.5rem 1rem; background: transparent; color:white; border:none; outline:none; }
+#search-form button { padding:0.5rem 1rem; background-color:#6366f1; color:white; font-weight:600; transition: all 0.3s; }
+#search-form button:hover { background-color:#4f46e5; transform: scale(1.05); }
+
+.category-btn {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
+  cursor: pointer;
+  color: white;
+}
+.category-btn:hover { transform: scale(1.05); box-shadow:0 6px 16px rgba(0,0,0,0.3); background-color: rgba(99,102,241,0.6); color:white; }
+.category-btn.active { background-color: #6366f1; color:white; transform: scale(1.05); box-shadow: 0 0 20px rgba(99,102,241,0.8); animation: pulseGlow 1.2s infinite; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 10px rgba(99,102,241,0.6); } 50% { box-shadow: 0 0 20px rgba(99,102,241,1); } }
+
+#loginBtn { background: linear-gradient(270deg,#6366f1,#8b5cf6,#ec4899,#6366f1); background-size:600% 600%; color:white; padding:0.25rem 0.75rem; font-weight:600; border-radius:0.375rem; transition: transform 0.2s, box-shadow 0.2s; animation: gradientShift 3s ease infinite; }
+#loginBtn:hover { transform: scale(1.08); box-shadow:0 6px 16px rgba(0,0,0,0.4); }
+
+#toast {
+  position: fixed; bottom:4rem; left:50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #6366f1, #7c3aed, #9333ea);
+  color:white; font-weight:600; padding:0.75rem 1.5rem; border-radius:0.5rem;
+  opacity:0; pointer-events:none; transition:opacity 0.3s ease, transform 0.3s ease;
+  z-index:50; box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+#toast.show { opacity:1; transform: translateX(-50%) translateY(-10px); animation: shake 0.4s; }
+@keyframes shake { 0%{ transform: translateX(-50%) translateY(-10px) translateX(-2px); } 50% { transform: translateX(-50%) translateY(-10px) translateX(2px); } 100% { transform: translateX(-50%) translateY(-10px) translateX(-2px); } }
+</style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+<header id="main-header" class="sticky top-0 z-50 backdrop-blur-md bg-gray-900/40 shadow-lg transition-all duration-500">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <a href="index.html" class="font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-gradient">
+      GameStore
+    </a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Home
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="games.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Games
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="about.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">About
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="contact.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Contact
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+    </nav>
+    <div class="flex items-center gap-3 relative">
+      <a href="cart.html" class="relative group">
+        🛒
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full px-2 text-xs transition-all duration-300">0</span>
+        <span class="absolute -top-3 -right-3 w-4 h-4 bg-indigo-400 rounded-full opacity-0 group-hover:opacity-100 animate-bounce-fast"></span>
+      </a>
+      <a id="loginBtn" href="login.html" class="ml-3">Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-12 flex flex-col lg:flex-row gap-8">
+  <aside class="sidebar w-full lg:w-1/4 h-[600px] overflow-y-auto sticky top-24">
+    <h3 class="sidebar-title text-white">Categories</h3>
+    <ul id="category-list" class="sidebar-list space-y-2">
+    </ul>
+
+    <h3 class="sidebar-title text-white mt-6">Sort By</h3>
+    <ul class="sidebar-list space-y-2">
+      <li><button onclick="sortGames('price-asc')" class="category-btn w-full">Price: Low to High</button></li>
+      <li><button onclick="sortGames('price-desc')" class="category-btn w-full">Price: High to Low</button></li>
+      <li><button onclick="sortGames('name')" class="category-btn w-full">Name</button></li>
+    </ul>
+  </aside>
+
+  <section class="flex-1">
+    <div class="mb-6 flex justify-between items-center">
+      <h2 class="text-2xl font-bold text-white">All Games</h2>
+      <form id="search-form">
+        <input id="search-input" placeholder="Search games...">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <div id="games-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+</main>
+
+<div id="toast">Please login first to add games to cart!</div>
+
+<script src="games.js"></script>
+<script src="cart.js"></script>
+<script>
+document.querySelectorAll('.nav-link').forEach(link => {
+  if(link.href === window.location.href) link.classList.add('active');
+});
+
+const loginBtn = document.getElementById('loginBtn');
+const loggedInUser = localStorage.getItem('loggedInUser');
+if(loggedInUser){
+  loginBtn.textContent = 'Sign out';
+  loginBtn.removeAttribute('href');
+  loginBtn.addEventListener('click', () => {
+    localStorage.removeItem('loggedInUser');
+    alert('You have been signed out.');
+    window.location.reload();
+  });
+} else {
+  loginBtn.textContent = 'Login';
+  loginBtn.setAttribute('href','login.html');
+}
+
+const gamesContainer = document.getElementById("games-container");
+function renderGames(list){
+  gamesContainer.innerHTML = list.map(g=>`
+    <div class="product-card">
+      <div class="product-image"><img src="${g.img}" alt="${g.name}"></div>
+      <h3 class="product-title text-lg font-semibold">${g.name}</h3>
+      <p class="product-desc text-gray-200 text-sm">${g.desc}</p>
+      <div class="product-footer mt-2 flex justify-between items-center">
+        <div class="product-price text-indigo-400 font-bold">₱${g.price.toLocaleString()}</div>
+        <button onclick="handleAddToCart(${g.id})" class="product-add-btn">Add to Cart</button>
+      </div>
+      <a href="game-detail.html?game=${g.id}" class="view-details">View Details</a>
+    </div>
+  `).join('');
+}
+
+function handleAddToCart(id){
+  if(loggedInUser){
+    addToCart(id);
+  } else {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2000);
+  }
+}
+
+const categories = ["All","Action","RPG","Adventure","Strategy","Simulation","Indie"];
+const categoryList = document.getElementById("category-list");
+categories.forEach(cat=>{
+  const li = document.createElement('li');
+  const btn = document.createElement('button');
+  btn.className = "category-btn w-full";
+  btn.textContent = cat;
+  btn.onclick = ()=> filterCategory(cat);
+  li.appendChild(btn);
+  categoryList.appendChild(li);
+});
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+function filterCategory(category){
+  categoryButtons.forEach(btn => btn.classList.remove("active"));
+  categoryButtons.forEach(btn => { if(btn.textContent===category) btn.classList.add("active"); });
+  if(category === "All") renderGames(games);
+  else renderGames(games.filter(g=>g.category===category));
+}
+
+function sortGames(type){
+  let sorted = [...games];
+  if(type==='price-asc') sorted.sort((a,b)=>a.price-b.price);
+  if(type==='price-desc') sorted.sort((a,b)=>b.price-a.price);
+  if(type==='name') sorted.sort((a,b)=>a.name.localeCompare(b.name));
+  renderGames(sorted);
+}
+
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+searchForm.addEventListener("submit", e=>{
+  e.preventDefault();
+  const query = searchInput.value.trim();
+  if(query) window.location.href=`games.html?search=${encodeURIComponent(query)}`;
+});
+
+const urlParams = new URLSearchParams(window.location.search);
+const searchQuery = urlParams.get('search');
+const categoryQuery = urlParams.get('category');
+
+if(categoryQuery && categories.includes(categoryQuery)){
+  filterCategory(categoryQuery);
+}else if(searchQuery){
+  searchInput.value = searchQuery;
+  const results = games.filter(g => g.name.toLowerCase().includes(searchQuery.toLowerCase()) || g.desc.toLowerCase().includes(searchQuery.toLowerCase()));
+  renderGames(results);
+}else{
+  filterCategory("All");
+}
+
+const header = document.getElementById("main-header");
+window.addEventListener("scroll", ()=>{if(window.scrollY>50) header.classList.add("scrolled"); else header.classList.remove("scrolled");});
+</script>
+
+</body>
+</html>

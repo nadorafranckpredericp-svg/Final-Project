@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Store — Contact Us</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.animate-bounce-fast {
+  animation: bounce 0.6s infinite alternate;
+}
+@keyframes bounce {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-4px);}
+}
+
+#main-header.scrolled {
+  backdrop-filter: blur(16px);
+  background-color: rgba(17,24,39,0.8);
+}
+
+.nav-link span { width: 0; }
+.nav-link.active span { width: 100%; }
+.nav-link:hover span { width: 100%; transition: width 0.3s; }
+
+button:hover {
+  transform: scale(1.05);
+  transition: all 0.3s;
+}
+</style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+<header id="main-header" class="sticky top-0 z-50 backdrop-blur-md bg-gray-900/40 shadow-lg transition-all duration-500">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <a href="index.html" class="font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-gradient">
+      GameStore
+    </a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Home
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="games.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Games
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="about.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">About
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+      <a href="contact.html" class="nav-link relative font-semibold text-gray-100 hover:text-indigo-400 transition">Contact
+        <span class="absolute left-0 -bottom-1 h-0.5 bg-indigo-400 transition-all"></span>
+      </a>
+    </nav>
+    <div class="flex items-center gap-3 relative">
+      <a href="cart.html" class="relative group">
+        🛒
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full px-2 text-xs transition-all duration-300">0</span>
+        <span class="absolute -top-3 -right-3 w-4 h-4 bg-indigo-400 rounded-full opacity-0 group-hover:opacity-100 animate-bounce-fast"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero h-72 relative flex items-center justify-center text-center text-white mb-12" 
+         style="background-image: url('assets/hero-contact.jpg'); background-size: cover; background-position: center;">
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="relative z-10 max-w-2xl">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-gradient">
+      Contact Us
+    </h1>
+    <p class="text-gray-200 text-lg md:text-xl">Have questions or feedback? We're here to help!</p>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 py-12 flex flex-col lg:flex-row gap-12">
+  <div class="flex-1 space-y-8">
+    <div>
+      <h2 class="text-3xl font-bold text-indigo-400 mb-6">Get in Touch</h2>
+      <p class="text-gray-200 mb-6">Fill out the form below and our team will respond as soon as possible. We value your feedback and inquiries.</p>
+
+      <form id="contact-form" class="space-y-6">
+        <div>
+          <label for="name" class="block mb-2 font-semibold text-gray-200">Name</label>
+          <input type="text" id="name" required placeholder="Your name" 
+                 class="w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label for="email" class="block mb-2 font-semibold text-gray-200">Email</label>
+          <input type="email" id="email" required placeholder="you@example.com" 
+                 class="w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label for="message" class="block mb-2 font-semibold text-gray-200">Message</label>
+          <textarea id="message" rows="5" required placeholder="Your message" 
+                    class="w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <button type="submit" class="px-6 py-3 bg-indigo-500 text-white font-semibold rounded-md hover:bg-indigo-600 transition">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex-1 flex flex-col gap-6">
+    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-gray-100">
+      <h3 class="text-2xl font-bold mb-4 text-indigo-400">Contact Info</h3>
+      <p class="mb-2"><strong>Email:</strong> fpnstore@gmail.com</p>
+      <p class="mb-2"><strong>Phone:</strong> +63 343 234 1121</p>
+      <p><strong>Address:</strong> St. Jude, Lucena, Philippines</p>
+    </div>
+    <div class="h-64 rounded-lg overflow-hidden shadow-md border-2 border-indigo-400">
+      <iframe class="w-full h-full" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.941013914074!2d121.03713771523873!3d14.60107418980542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c892fbbd3fd1%3A0x4380f816fdf5d9d0!2sSM%20North%20Eds%20Technohub!5e0!3m2!1sen!2sph!4v1701145905000!5m2!1sen!2sph" 
+              style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</main>
+
+<footer class="border-t border-gray-700 bg-gray-900 mt-12">
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-6">
+    <div>
+      <h3 class="font-bold text-lg text-white">GameStore</h3>
+      <p class="text-sm text-gray-400 mt-2 max-w-xs">Premium games and exclusive deals for passionate gamers worldwide.</p>
+      <div class="mt-4 text-sm text-gray-500">© 2025 GameStore. All rights reserved.</div>
+    </div>
+
+    <div class="flex gap-12">
+      <div>
+        <h4 class="text-sm font-semibold text-gray-200">Shop</h4>
+        <ul class="mt-3 text-sm space-y-2">
+          <li><a href="games.html" class="text-white hover:text-indigo-400 transition">Games</a></li>
+          <li><a href="cart.html" class="text-white hover:text-indigo-400 transition">Cart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold text-gray-200">Company</h4>
+        <ul class="mt-3 text-sm space-y-2">
+          <li><a href="about.html" class="text-white hover:text-indigo-400 transition">About</a></li>
+          <li><a href="contact.html" class="text-white hover:text-indigo-400 transition">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const contactForm = document.getElementById("contact-form");
+  contactForm.addEventListener("submit", e => {
+    e.preventDefault();
+    alert("Thank you for reaching out! We'll get back to you soon.");
+    contactForm.reset();
+  });
+
+  const header = document.getElementById("main-header");
+  window.addEventListener("scroll", ()=>{if(window.scrollY>50) header.classList.add("scrolled"); else header.classList.remove("scrolled");});
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if(link.href === window.location.href){
+      link.classList.add('active');
+    }
+  });
+</script>
+
+</body>
+</html>
